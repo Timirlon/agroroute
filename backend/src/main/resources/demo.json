@@ -1,0 +1,809 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "name": "West interchange",
+      "lat": 51.7,
+      "lon": 70.7,
+      "kind": "HIGHWAY_ACCESS"
+    },
+    {
+      "id": 2,
+      "name": "Junction 2",
+      "lat": 51.7,
+      "lon": 70.73,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 3,
+      "name": "Junction 3",
+      "lat": 51.7,
+      "lon": 70.76,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 4,
+      "name": "Junction 4",
+      "lat": 51.7,
+      "lon": 70.79,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 5,
+      "name": "East interchange",
+      "lat": 51.7,
+      "lon": 70.82,
+      "kind": "HIGHWAY_ACCESS"
+    },
+    {
+      "id": 6,
+      "name": "Junction 6",
+      "lat": 51.717,
+      "lon": 70.7,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 7,
+      "name": "Junction 7",
+      "lat": 51.717,
+      "lon": 70.73,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 8,
+      "name": "Junction 8",
+      "lat": 51.717,
+      "lon": 70.76,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 9,
+      "name": "Junction 9",
+      "lat": 51.717,
+      "lon": 70.79,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 10,
+      "name": "Junction 10",
+      "lat": 51.717,
+      "lon": 70.82,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 11,
+      "name": "Junction 11",
+      "lat": 51.734,
+      "lon": 70.7,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 12,
+      "name": "Junction 12",
+      "lat": 51.734,
+      "lon": 70.73,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 13,
+      "name": "Junction 13",
+      "lat": 51.734,
+      "lon": 70.76,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 14,
+      "name": "Junction 14",
+      "lat": 51.734,
+      "lon": 70.79,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 15,
+      "name": "Junction 15",
+      "lat": 51.734,
+      "lon": 70.82,
+      "kind": "INTERSECTION"
+    },
+    {
+      "id": 16,
+      "name": "Birch gate",
+      "lat": 51.74,
+      "lon": 70.7,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 17,
+      "name": "Falcon gate",
+      "lat": 51.74,
+      "lon": 70.73,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 18,
+      "name": "Steppe gate",
+      "lat": 51.74,
+      "lon": 70.76,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 19,
+      "name": "Clover gate",
+      "lat": 51.74,
+      "lon": 70.79,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 20,
+      "name": "Dawn gate",
+      "lat": 51.74,
+      "lon": 70.82,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 21,
+      "name": "Willow gate",
+      "lat": 51.694,
+      "lon": 70.7,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 22,
+      "name": "Meadow gate",
+      "lat": 51.694,
+      "lon": 70.73,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 23,
+      "name": "Orchard gate",
+      "lat": 51.694,
+      "lon": 70.76,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 24,
+      "name": "Ridge gate",
+      "lat": 51.694,
+      "lon": 70.79,
+      "kind": "FIELD_ACCESS"
+    },
+    {
+      "id": 25,
+      "name": "Brook gate",
+      "lat": 51.694,
+      "lon": 70.82,
+      "kind": "FIELD_ACCESS"
+    }
+  ],
+  "edges": [
+    {
+      "id": 1,
+      "sourceId": 1,
+      "targetId": 2,
+      "surface": "HIGHWAY",
+      "speed": 95,
+      "bidirectional": true
+    },
+    {
+      "id": 2,
+      "sourceId": 1,
+      "targetId": 6,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 3,
+      "sourceId": 2,
+      "targetId": 3,
+      "surface": "HIGHWAY",
+      "speed": 95,
+      "bidirectional": true
+    },
+    {
+      "id": 4,
+      "sourceId": 2,
+      "targetId": 7,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 5,
+      "sourceId": 3,
+      "targetId": 4,
+      "surface": "HIGHWAY",
+      "speed": 95,
+      "bidirectional": true
+    },
+    {
+      "id": 6,
+      "sourceId": 3,
+      "targetId": 8,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 7,
+      "sourceId": 4,
+      "targetId": 5,
+      "surface": "HIGHWAY",
+      "speed": 95,
+      "bidirectional": true
+    },
+    {
+      "id": 8,
+      "sourceId": 4,
+      "targetId": 9,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 9,
+      "sourceId": 5,
+      "targetId": 10,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 10,
+      "sourceId": 6,
+      "targetId": 7,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 11,
+      "sourceId": 6,
+      "targetId": 11,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 12,
+      "sourceId": 7,
+      "targetId": 8,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 13,
+      "sourceId": 7,
+      "targetId": 12,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 14,
+      "sourceId": 8,
+      "targetId": 9,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": false
+    },
+    {
+      "id": 15,
+      "sourceId": 8,
+      "targetId": 13,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 16,
+      "sourceId": 9,
+      "targetId": 10,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 17,
+      "sourceId": 9,
+      "targetId": 14,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 18,
+      "sourceId": 10,
+      "targetId": 15,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 19,
+      "sourceId": 11,
+      "targetId": 12,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 20,
+      "sourceId": 12,
+      "targetId": 13,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 21,
+      "sourceId": 13,
+      "targetId": 14,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 22,
+      "sourceId": 14,
+      "targetId": 15,
+      "surface": "PAVED_ROAD",
+      "speed": 68,
+      "bidirectional": true
+    },
+    {
+      "id": 23,
+      "sourceId": 11,
+      "targetId": 16,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 24,
+      "sourceId": 12,
+      "targetId": 17,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 25,
+      "sourceId": 13,
+      "targetId": 18,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 26,
+      "sourceId": 14,
+      "targetId": 19,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 27,
+      "sourceId": 15,
+      "targetId": 20,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 28,
+      "sourceId": 1,
+      "targetId": 21,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 29,
+      "sourceId": 2,
+      "targetId": 22,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 30,
+      "sourceId": 3,
+      "targetId": 23,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    },
+    {
+      "id": 31,
+      "sourceId": 4,
+      "targetId": 24,
+      "surface": "GRAVEL_ROAD",
+      "speed": 38,
+      "bidirectional": true
+    },
+    {
+      "id": 32,
+      "sourceId": 5,
+      "targetId": 25,
+      "surface": "DIRT_ROAD",
+      "speed": 12,
+      "bidirectional": true
+    }
+  ],
+  "fields": [
+    {
+      "name": "Birch field",
+      "description": "Spring wheat demonstration parcel",
+      "hectares": 124.092,
+      "accessNodeId": 16,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.7,
+              51.74
+            ],
+            [
+              70.709,
+              51.74
+            ],
+            [
+              70.7081,
+              51.749
+            ],
+            [
+              70.691,
+              51.749
+            ],
+            [
+              70.691,
+              51.74
+            ],
+            [
+              70.7,
+              51.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Falcon field",
+      "description": "Barley demonstration parcel",
+      "hectares": 153.2,
+      "accessNodeId": 17,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.73,
+              51.74
+            ],
+            [
+              70.74,
+              51.74
+            ],
+            [
+              70.739,
+              51.75
+            ],
+            [
+              70.72,
+              51.75
+            ],
+            [
+              70.72,
+              51.74
+            ],
+            [
+              70.73,
+              51.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Steppe field",
+      "description": "Oilseed flax demonstration parcel",
+      "hectares": 185.372,
+      "accessNodeId": 18,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.76,
+              51.74
+            ],
+            [
+              70.771,
+              51.74
+            ],
+            [
+              70.7699,
+              51.751
+            ],
+            [
+              70.749,
+              51.751
+            ],
+            [
+              70.749,
+              51.74
+            ],
+            [
+              70.76,
+              51.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Clover field",
+      "description": "Spring wheat demonstration parcel",
+      "hectares": 165.456,
+      "accessNodeId": 19,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.79,
+              51.74
+            ],
+            [
+              70.799,
+              51.74
+            ],
+            [
+              70.7981,
+              51.752
+            ],
+            [
+              70.781,
+              51.752
+            ],
+            [
+              70.781,
+              51.74
+            ],
+            [
+              70.79,
+              51.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Dawn field",
+      "description": "Barley demonstration parcel",
+      "hectares": 137.88,
+      "accessNodeId": 20,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.82,
+              51.74
+            ],
+            [
+              70.83,
+              51.74
+            ],
+            [
+              70.829,
+              51.749
+            ],
+            [
+              70.81,
+              51.749
+            ],
+            [
+              70.81,
+              51.74
+            ],
+            [
+              70.82,
+              51.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Willow field",
+      "description": "Oilseed flax demonstration parcel",
+      "hectares": 168.52,
+      "accessNodeId": 21,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.7,
+              51.694
+            ],
+            [
+              70.711,
+              51.694
+            ],
+            [
+              70.7099,
+              51.684
+            ],
+            [
+              70.689,
+              51.684
+            ],
+            [
+              70.689,
+              51.694
+            ],
+            [
+              70.7,
+              51.694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Meadow field",
+      "description": "Spring wheat demonstration parcel",
+      "hectares": 151.668,
+      "accessNodeId": 22,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.73,
+              51.694
+            ],
+            [
+              70.739,
+              51.694
+            ],
+            [
+              70.7381,
+              51.683
+            ],
+            [
+              70.721,
+              51.683
+            ],
+            [
+              70.721,
+              51.694
+            ],
+            [
+              70.73,
+              51.694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Orchard field",
+      "description": "Barley demonstration parcel",
+      "hectares": 183.84,
+      "accessNodeId": 23,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.76,
+              51.694
+            ],
+            [
+              70.77,
+              51.694
+            ],
+            [
+              70.769,
+              51.682
+            ],
+            [
+              70.75,
+              51.682
+            ],
+            [
+              70.75,
+              51.694
+            ],
+            [
+              70.76,
+              51.694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Ridge field",
+      "description": "Oilseed flax demonstration parcel",
+      "hectares": 151.668,
+      "accessNodeId": 24,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.79,
+              51.694
+            ],
+            [
+              70.801,
+              51.694
+            ],
+            [
+              70.7999,
+              51.685
+            ],
+            [
+              70.779,
+              51.685
+            ],
+            [
+              70.779,
+              51.694
+            ],
+            [
+              70.79,
+              51.694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Brook field",
+      "description": "Spring wheat demonstration parcel",
+      "hectares": 137.88,
+      "accessNodeId": 25,
+      "boundary": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.82,
+              51.694
+            ],
+            [
+              70.829,
+              51.694
+            ],
+            [
+              70.8281,
+              51.684
+            ],
+            [
+              70.811,
+              51.684
+            ],
+            [
+              70.811,
+              51.694
+            ],
+            [
+              70.82,
+              51.694
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

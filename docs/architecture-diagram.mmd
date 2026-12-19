@@ -1,0 +1,27 @@
+%%{init: {"flowchart":{"curve":"stepAfter"}}}%%
+flowchart TB
+  Shell["App · BrowserRouter · Providers"]
+  Shell --> GIS["GIS Map<br/>GisMap → MapPresenter"]
+  Shell --> Fields["Fields · Editor"]
+  Shell --> Roads["Roads"]
+  Shell --> Planner["Planner → PlannerPresenter<br/>History · HistoryTable"]
+  Shell --> Dash["Dashboard → DashboardPresenter"]
+  Shell --> Alerts["Notifications · Snackbar"]
+  Planner -->|injected MapView, routes| GIS
+  Dash -->|entries| Table["HistoryTable"]
+  GIS & Fields & Planner --> Shared["useGeography · Status · shared types"]
+  Roads & Dash --> Status["Shared Status"]
+  Shared --> Data["Field and network endpoints"]
+  Fields & Roads --> Data
+  Dash & Planner --> Routes["Statistics and route endpoints"]
+  GIS & Fields & Planner & Alerts --> Store["Redux store · selection · map · notices"]
+  Store --- Cache["RTK Query reducer and middleware"]
+  Data & Routes --> Cache
+  Cache -->|HTTP JSON| API["REST API · controller and advice"]
+  subgraph Backend["Spring Boot"]
+    API --> Services["FieldService · Routing"]
+    Services --> Graph["GraphBuilder"]
+    Services -->|adjacency list| Algo["Dijkstra"]
+    Services --> JPA["JPA repositories"]
+  end
+  JPA --> DB[(H2)]
