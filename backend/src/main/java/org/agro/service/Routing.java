@@ -108,7 +108,7 @@ public class Routing {
   }
 
   private Entry entry(History h) {
-    return new Entry(h.id, h.created, json.read(h.payload, Result.class));
+    return new Entry(h.id, h.created, json.read(h.payload, Result.class), h.benchmarkSlot != null);
   }
 
   public List<Entry> entries() {

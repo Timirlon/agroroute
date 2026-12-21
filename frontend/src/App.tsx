@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { LinearProgress } from "@mui/material";
 import { NavLink, Routes, Route, useLocation, Link } from "react-router-dom";
 import { Button, Snackbar, Alert } from "@mui/material";
@@ -16,30 +16,7 @@ import {
 import { useSelector, useDispatch } from "react-redux";
 import type { Root } from "./app/store";
 import { clear } from "./features/notifications/state";
-const Dashboard = lazy(() =>
-  import("./features/dashboard/Dashboard").then((m) => ({
-    default: m.Dashboard,
-  })),
-);
-const GisMap = lazy(() =>
-  import("./features/gis-map/Map").then((m) => ({ default: m.GisMap })),
-);
-const Fields = lazy(() =>
-  import("./features/fields/Fields").then((m) => ({ default: m.Fields })),
-);
-const Roads = lazy(() =>
-  import("./features/road-network/Roads").then((m) => ({ default: m.Roads })),
-);
-const Planner = lazy(() =>
-  import("./features/route-optimization/Planner").then((m) => ({
-    default: m.Planner,
-  })),
-);
-const History = lazy(() =>
-  import("./features/route-optimization/History").then((m) => ({
-    default: m.History,
-  })),
-);
+import {Dashboard,GisMap,Fields,Roads,Planner,History} from "./pages.lazy";
 const pages = [
   ["/", "Dashboard", LayoutDashboard, <Dashboard />],
   ["/map", "GIS Map", Map, <GisMap />],
@@ -77,8 +54,7 @@ export default function App() {
         <header>
           <div>
             <small>
-              <MapPin size={14} /> Akmola, Kazakhstan　·　Synthetic
-              demonstration data
+              <MapPin size={14} /> Akmola region, Kazakhstan
             </small>
             <h1>
               {pages.find((p) => p[0] === path)?.[1] || "Page unavailable"}
@@ -95,7 +71,7 @@ export default function App() {
             </Button>
           )}
         </header>
-        <Suspense fallback={<LinearProgress />}>
+        <Suspense fallback={<LinearProgress aria-label="Loading page" />}>
           <Routes>
             {pages.map(([path, , , element]) => (
               <Route key={path} path={path} element={element} />
@@ -104,8 +80,6 @@ export default function App() {
           </Routes>
         </Suspense>
         <p className="footnote">
-          Simulated roads and parcels · Travel times use assumed speeds and are
-          for demonstration only.
         </p>
       </main>
       <Snackbar open={!!notice.text} autoHideDuration={5000} onClose={close}>

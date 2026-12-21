@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider, createTheme, CssBaseline } from "@mui/material";
 import { store } from "./app/store";
 import App from "./App";
-import "leaflet/dist/leaflet.css";
 import "./style.css";
 const theme = createTheme({
   palette: {

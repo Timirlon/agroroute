@@ -57,7 +57,7 @@ public class Models {
     double minutes
   ) {}
 
-  public record Entry(Long id, String created, Result route) {}
+  public record Entry(Long id, String created, Result route, boolean synthetic) {}
 
   public record Stats(
     long fields,

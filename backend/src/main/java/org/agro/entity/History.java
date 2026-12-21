@@ -9,6 +9,9 @@ public class History {
   @GeneratedValue
   public Long id;
 
+  @Column(unique = true)
+  public Integer benchmarkSlot;
+
   public String created;
   public double meters;
   public double minutes;

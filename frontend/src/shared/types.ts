@@ -33,7 +33,7 @@ export type Route = Network & {
   meters: number;
   minutes: number;
 };
-export type Entry = { id: number; created: string; route: Route };
+export type Entry = { id: number; created: string; route: Route; synthetic: boolean };
 export type MapProps = { routes?: Route[] };
 export const labels = {
   SHORTEST_DISTANCE: "Shortest distance",

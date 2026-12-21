@@ -112,3 +112,28 @@ This is a local unauthenticated prototype. Keep it on loopback. Field geometry s
 - [Routing method](docs/algorithm.md)
 - [Technical report and references](docs/technical-report.md)
 - [Oral defense script](docs/defense-script.md)
+## Assignment 2
+
+The original setup above uses the ordinary H2 database. The following PowerShell experiment uses a separate persistent file and the same API. Use JDK 21, Node 24 and installed Chrome. Start from the repository root in two terminals.
+
+```powershell
+Set-Location backend
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=benchmark"
+```
+
+Wait for startup and seeding. Restarting fills only missing synthetic slots. Leave backend/data/assignment2.mv.db unchanged during comparison. Stop with Ctrl+C and omit the profile to resume ordinary use.
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build:both
+node benchmark.mjs
+```
+
+The automated comparison needs port 4173 free. For manual production profiling run **npm.cmd run preview -- --mode baseline** or **npm.cmd run preview** (optimized), one at a time. Open http://127.0.0.1:4173/history. For React DevTools use **npm.cmd run dev:baseline** or **npm.cmd run dev** on port 5173. Use localhost if Vite binds to IPv6. Production output lives under frontend/dist/baseline and frontend/dist/optimized. The default build produces optimized only.
+
+See the [profiling steps](docs/assignment-2/performance-analysis.md), [results](docs/assignment-2/benchmark-results.md), [report](docs/assignment-2/technical-report.md), [strategies](docs/assignment-2/optimization-strategies.md) and [defense](docs/assignment-2/defense-script.md).

@@ -1,7 +1,11 @@
-import { type Entry, km, time, labels, colors } from "../../shared/types";
-import { useHistoryQuery } from "./api";
-import { Status } from "../../shared/Status";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { type Entry, labels } from "../../shared/types";
+import { Status } from "../../shared/Status";
+import { useHistoryQuery } from "./api";
+import { Results } from "./HistoryOptimized";
+import { Head, Row } from "./HistoryRows";
+
 export function HistoryTable({
   entries,
   compact = false,
@@ -9,6 +13,10 @@ export function HistoryTable({
   entries: Entry[];
   compact?: boolean;
 }) {
+  const [search, setSearch] = useState("");
+  const [criterion, setCriterion] = useState("");
+  const [source, setSource] = useState("");
+  const [sort, setSort] = useState("recent");
   return (
     <section className="card">
       <div className="row">
@@ -19,47 +27,66 @@ export function HistoryTable({
         <p>
           No saved routes. <Link to="/planner">Plan your first route →</Link>
         </p>
-      ) : (
+      ) : compact ? (
         <div className="scroll">
           <table>
-            <thead>
-              <tr>
-                <th>Origin → Destination</th>
-                <th>Criterion</th>
-                <th>Distance</th>
-                <th>Est. time</th>
-                <th>Calculated</th>
-              </tr>
-            </thead>
+            <Head />
             <tbody>
-              {entries.map(({ id, created, route: r }) => (
-                <tr key={id}>
-                  <td>
-                    {compact ? (
-                      <b>
-                        {r.origin} → {r.destination}
-                      </b>
-                    ) : (
-                      <details>
-                        <summary>
-                          {r.origin} → {r.destination}
-                        </summary>
-                        {r.nodes.map((n) => n.name).join(" → ")}
-                      </details>
-                    )}
-                  </td>
-                  <td>
-                    <i style={{ background: colors[r.criterion] }} />
-                    {labels[r.criterion]}
-                  </td>
-                  <td>{km(r.meters)}</td>
-                  <td>{time(r.minutes)}</td>
-                  <td>{new Date(created).toLocaleString("en-GB")}</td>
-                </tr>
+              {entries.map((entry) => (
+                <Row key={entry.id} entry={entry} />
               ))}
             </tbody>
           </table>
         </div>
+      ) : (
+        <>
+          <div className="history-controls">
+            <input
+              type="search"
+              aria-label="Search routes"
+              placeholder="Origin or destination"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <select
+              aria-label="Criterion"
+              value={criterion}
+              onChange={(e) => setCriterion(e.target.value)}
+            >
+              <option value="">All criteria</option>
+              {Object.entries(labels).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Source"
+              value={source}
+              onChange={(e) => setSource(e.target.value)}
+            >
+              <option value="">All sources</option>
+              <option value="synthetic">Synthetic</option>
+              <option value="saved">User saved</option>
+            </select>
+            <select
+              aria-label="Sort by"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="recent">Recently saved</option>
+              <option value="distance">Shortest distance first</option>
+              <option value="time">Fastest time first</option>
+            </select>
+          </div>
+          <Results
+            entries={entries}
+            search={search}
+            criterion={criterion}
+            source={source}
+            sort={sort}
+          />
+        </>
       )}
     </section>
   );
