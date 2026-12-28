@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { type Entry, km, time, labels, colors } from "../../shared/types";
 export type Options = {
   entries: Entry[];
@@ -67,6 +68,7 @@ export function Row({
   index?: number;
   measure?: (el: HTMLTableRowElement | null) => void;
 }) {
+  const { search } = useLocation();
   const name = (
     <>
       {r.origin} → {r.destination} {synthetic && <small>Synthetic</small>}
@@ -96,7 +98,11 @@ export function Row({
       </td>
       <td>{km(r.meters)}</td>
       <td>{time(r.minutes)}</td>
-      <td>{new Date(created).toLocaleString("en-GB")}</td>
+      <td>
+        <Link to={"/history/" + id + search}>
+          {new Date(created).toLocaleString("en-GB")}
+        </Link>
+      </td>
     </tr>
   );
 }

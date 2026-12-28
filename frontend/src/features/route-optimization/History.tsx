@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useAccess } from "../auth/session";
 import { Link } from "react-router-dom";
 import { type Entry, labels } from "../../shared/types";
 import { Status } from "../../shared/Status";
@@ -13,10 +14,26 @@ export function HistoryTable({
   entries: Entry[];
   compact?: boolean;
 }) {
-  const [search, setSearch] = useState("");
-  const [criterion, setCriterion] = useState("");
-  const [source, setSource] = useState("");
-  const [sort, setSort] = useState("recent");
+  const { write } = useAccess();
+  const [params, setParams] = useSearchParams();
+  function control(
+    key: string,
+    fallback = "",
+  ): [string, (value: string) => void] {
+    return [
+      params.get(key) ?? fallback,
+      (value) => {
+        const next = new URLSearchParams(params);
+        if (value === fallback) next.delete(key);
+        else next.set(key, value);
+        setParams(next);
+      },
+    ];
+  }
+  const [search, setSearch] = control("q"),
+    [criterion, setCriterion] = control("criterion"),
+    [source, setSource] = control("source"),
+    [sort, setSort] = control("sort", "recent");
   return (
     <section className="card">
       <div className="row">
@@ -25,7 +42,8 @@ export function HistoryTable({
       </div>
       {!entries.length ? (
         <p>
-          No saved routes. <Link to="/planner">Plan your first route →</Link>
+          No saved routes.{" "}
+          {write && <Link to="/planner">Plan your first route →</Link>}
         </p>
       ) : compact ? (
         <div className="scroll">

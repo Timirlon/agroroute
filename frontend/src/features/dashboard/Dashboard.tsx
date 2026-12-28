@@ -1,3 +1,4 @@
+import { useAccess } from "../auth/session";
 import {
   PieChart,
   Pie,
@@ -180,8 +181,7 @@ export function DashboardPresenter({
           ) : (
             <div className="empty">
               <Route size={34} />
-              <b>Compare your first two routes</b>
-              <Link to="/planner">Open route optimization →</Link>
+              <PlannerPrompt />
             </div>
           )}
         </section>
@@ -197,5 +197,16 @@ export function Dashboard() {
     <DashboardPresenter stats={stats.data} entries={history.data} />
   ) : (
     <Status queries={[stats, history]} />
+  );
+}
+
+function PlannerPrompt() {
+  return useAccess().write ? (
+    <>
+      <b>Compare your first two routes</b>
+      <Link to="/planner">Open route optimization</Link>
+    </>
+  ) : (
+    <b>No calculations yet</b>
   );
 }

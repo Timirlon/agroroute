@@ -11,8 +11,12 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = { "http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173" })
-public record Api(FieldService fields, Routing routing) {
+public record Api(FieldService fields, Routing routing, org.agro.repository.FarmRepo farms) {
+  @GetMapping("/fields/search")
+  public List<Long> search(@RequestParam String q) {
+    return farms.findByNameContainingIgnoreCase(q.trim()).stream().map(m -> m.getId()).toList();
+  }
+
   @GetMapping("/fields")
   public List<Plot> list() {
     return fields.all();

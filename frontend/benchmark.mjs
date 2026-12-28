@@ -1,4 +1,4 @@
-import { chromium } from "playwright-core";
+import { chromium, request } from "playwright-core";
 import { preview } from "vite";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -6,7 +6,19 @@ import { createHash } from "node:crypto";
 const url = "http://127.0.0.1:4173/history";
 const endpoint = "/api/routes/history";
 const digest = (text) => createHash("sha256").update(text).digest("hex");
-const data = await (await fetch("http://127.0.0.1:8080" + endpoint)).text();
+async function authenticate(client, base) {
+  const { token } = await (await client.get(base + "/api/auth/csrf")).json();
+  const response = await client.post(base + "/api/auth/login", {
+    headers: { "X-CSRF-TOKEN": token },
+    form: { username: "benchmark", password: "benchmark-demo-3" },
+  });
+  assert.equal(response.status(), 204, "Start the benchmark profile");
+}
+const client = await request.newContext();
+const backend = "http://127.0.0.1:8080";
+await authenticate(client, backend);
+const data = await (await client.get(backend + endpoint)).text();
+await client.dispose();
 const entries = JSON.parse(data);
 assert.equal(entries.length, 5000, "Use a clean benchmark database");
 assert(entries.every((e) => e.synthetic));
@@ -25,6 +37,7 @@ async function run(mode) {
   });
   page.on("pageerror", (e) => console.error(e));
   try {
+    await authenticate(page.request, new URL(url).origin);
     const response = page.waitForResponse((r) => r.url().endsWith(endpoint));
     await page.goto(url);
 

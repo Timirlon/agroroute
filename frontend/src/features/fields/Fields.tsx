@@ -1,3 +1,10 @@
+import { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { Alert, LinearProgress } from "@mui/material";
+import type { Root, store } from "../../app/store";
+import { search } from "../../app/reads";
+import { useAccess } from "../auth/session";
 import "leaflet/dist/leaflet.css";
 import { useState } from "react";
 import {
@@ -160,12 +167,33 @@ function Editor({
 export function Fields() {
   const { network, fields, queries } = useGeography();
   const [draft, edit] = useState<Draft>(),
-    [detail, view] = useState<Field>(),
     [target, confirm] = useState<Field>();
-  const dispatch = useDispatch(),
+  const dispatch = useDispatch<typeof store.dispatch>(),
     navigate = useNavigate(),
     [remove, state] = useRemoveMutation();
-  if (!network || !fields || pending(...queries))
+  const { id } = useParams(),
+    { admin, write } = useAccess();
+  const detail = fields?.find((field) => String(field.id) === id);
+  const [term, setTerm] = useState(""),
+    [attempt, retry] = useState(0);
+  const key = term.trim().toLowerCase();
+  const result = useSelector((s: Root) => s.search);
+  useEffect(() => {
+    if (!key || !fields) return;
+    let cancel: (() => void) | undefined;
+    const timer = setTimeout(() => {
+      const task = dispatch(search.load(key));
+      cancel = () => task.abort();
+    }, 300);
+    return () => {
+      clearTimeout(timer);
+      cancel?.();
+      dispatch(search.reset());
+    };
+  }, [key, fields, dispatch, attempt]);
+  const ids = new Set(result.data);
+  const rows = key ? fields?.filter((field) => ids.has(field.id)) : fields;
+  if (!rows || !network || !fields || pending(...queries))
     return <Status queries={queries} />;
   const locate = (f: Field) => {
     dispatch(preferences.actions.showFields());
@@ -176,25 +204,43 @@ export function Fields() {
     <section className="card">
       <div className="row">
         <h2>Field register · {fields.length}</h2>
-        <Button
-          variant="contained"
-          onClick={() =>
-            edit({
-              name: "",
-              description: "",
-              hectares: 0,
-              accessNodeId: network.nodes.find(
-                (n) => n.kind === "FIELD_ACCESS",
-              )!.id,
-              boundary: { type: "Polygon", coordinates: [[]] },
-            })
-          }
-        >
-          + New field
-        </Button>
+        {write && (
+          <Button
+            variant="contained"
+            onClick={() =>
+              edit({
+                name: "",
+                description: "",
+                hectares: 0,
+                accessNodeId: network.nodes.find(
+                  (n) => n.kind === "FIELD_ACCESS",
+                )!.id,
+                boundary: { type: "Polygon", coordinates: [[]] },
+              })
+            }
+          >
+            + New field
+          </Button>
+        )}
       </div>
-      {!fields.length ? (
-        <p>No fields yet.</p>
+      {id && !detail && <Alert severity="warning">Field not found</Alert>}
+      <TextField
+        label="Search fields"
+        type="search"
+        value={term}
+        onChange={(e) => setTerm(e.target.value)}
+      />
+      {key && (result.key !== key || result.status === "pending") ? (
+        <LinearProgress />
+      ) : key && result.status === "error" ? (
+        <Alert
+          severity="error"
+          action={<Button onClick={() => retry(attempt + 1)}>Retry</Button>}
+        >
+          Search failed
+        </Alert>
+      ) : !rows.length ? (
+        <p>{key ? "No matching fields" : "No fields yet."}</p>
       ) : (
         <div className="scroll">
           <table>
@@ -207,19 +253,23 @@ export function Fields() {
               </tr>
             </thead>
             <tbody>
-              {fields.map((f) => (
+              {rows.map((f) => (
                 <tr key={f.id}>
                   <td>
-                    <Button onClick={() => view(f)}>{f.name}</Button>
+                    <Button onClick={() => navigate("/fields/" + f.id)}>
+                      {f.name}
+                    </Button>
                   </td>
                   <td>{f.hectares} ha</td>
                   <td>#{f.accessNodeId}</td>
                   <td>
                     <Button onClick={() => locate(f)}>Locate</Button>
-                    <Button onClick={() => edit(f)}>Edit</Button>
-                    <Button color="error" onClick={() => confirm(f)}>
-                      Delete
-                    </Button>
+                    {write && <Button onClick={() => edit(f)}>Edit</Button>}
+                    {admin && (
+                      <Button color="error" onClick={() => confirm(f)}>
+                        Delete
+                      </Button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -231,7 +281,7 @@ export function Fields() {
         <Editor {...{ draft, network }} close={() => edit(undefined)} />
       )}
       {detail && (
-        <Dialog open onClose={() => view(undefined)}>
+        <Dialog open onClose={() => navigate("/fields", { replace: true })}>
           <DialogTitle>
             {detail.name} · #{detail.id}
           </DialogTitle>
@@ -248,7 +298,9 @@ export function Fields() {
             </pre>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => view(undefined)}>Close</Button>
+            <Button onClick={() => navigate("/fields", { replace: true })}>
+              Close
+            </Button>
             <Button onClick={() => locate(detail)}>Locate</Button>
           </DialogActions>
         </Dialog>

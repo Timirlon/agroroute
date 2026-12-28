@@ -1,0 +1,23 @@
+flowchart TD
+  A[BrowserRouter] --> B[Authentication and Outlet]
+  B --> L["/login"]
+  B --> P[ProtectedRoute]
+  P -->|anonymous| L
+  P -->|signed in| S[Layout and Suspense Outlet]
+  S --> D["/ Dashboard"]
+  S --> M["/map"]
+  S --> F["/fields"]
+  F --> FI["index register"]
+  F --> FD[":id field dialog"]
+  S --> R["/roads"]
+  S --> H["/history"]
+  H --> HI["index with q, source, criterion, sort"]
+  H --> HD[":id snapshot"]
+  S --> W[ADMIN or MANAGER]
+  W --> T["/planner"]
+  S --> U[ADMIN]
+  U --> V["/admin/users"]
+  S --> E["/403"]
+  W -->|denied| E
+  U -->|denied| E
+  S --> X["* Page not found"]

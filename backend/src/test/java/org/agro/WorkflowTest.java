@@ -12,6 +12,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+@org.springframework.security.test.context.support.WithMockUser(roles="MANAGER")
 @SpringBootTest
 @AutoConfigureMockMvc
 class WorkflowTest {
@@ -29,6 +30,7 @@ class WorkflowTest {
     var response = mvc
       .perform(
         post("/api/routes/compare")
+          .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
           .contentType("application/json")
           .content(body)
       )
@@ -43,6 +45,7 @@ class WorkflowTest {
     mvc
       .perform(
         post("/api/routes/optimize")
+          .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
           .contentType("application/json")
           .content(body)
       )
@@ -57,6 +60,7 @@ class WorkflowTest {
     mvc
       .perform(
         post("/api/routes/optimize")
+          .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
           .contentType("application/json")
           .content(
             mapper.writeValueAsString(

@@ -7,6 +7,10 @@ Dissertation topic — *Geoinformation Methods for Optimizing Inter-Field Transp
 
 AgroRoute maps synthetic parcels, supports field CRUD with polygon editing, inspects a directed road graph, and computes distance and time optima from highways or other fields. Route snapshots feed history and an analytical dashboard. **All parcels, network features and speeds are synthetic.** OpenStreetMap tiles provide context only.
 
+## Assignment 3
+
+See [startup and verification](docs/assignment-3/verification.md), [demo accounts](docs/assignment-3/role-permissions.md) and [technical report](docs/assignment-3/technical-report.md). Sign in with the demo profile.
+
 ## Requirements
 
 Use JDK 21 with JAVA_HOME and java on PATH, Node.js 22.13+ or 24 LTS with npm, and a current browser. Maven Wrapper downloads Maven 3.9.11. Initial package downloads require internet access. Leave ports 8080 and 5173 free. Start both terminals in the repository root.
@@ -17,7 +21,7 @@ Terminal 1
 
 ```powershell
 cd backend
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
 ```
 
 Terminal 2
@@ -35,7 +39,7 @@ Terminal 1
 ```bash
 cd backend
 chmod +x mvnw
-./mvnw spring-boot:run
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=demo"
 ```
 
 Terminal 2
@@ -70,7 +74,7 @@ The initial Akmola example contains 10 fields, two highway entrances, 25 nodes, 
 | backend/src/test | JUnit, Mockito and Spring MockMvc tests with in-memory H2 |
 | docs | Technical report, architecture, API, algorithm and oral defense |
 
-The frontend uses React 18, strict TypeScript, Vite, Redux Toolkit, RTK Query, Material UI, Leaflet, React Leaflet and Recharts. The GIS, planner and dashboard use containers and typed presenters. Redux slices hold UI choices, while one API cache manages server data. Spring Boot 3.5, Spring Web, Bean Validation and Spring Data JPA provide a single local REST service. Dijkstra uses a priority queue and an adjacency list, independently of Spring and persistence access.
+The frontend uses React 18, strict TypeScript, Vite, Redux Toolkit, RTK Query, Material UI, Leaflet, React Leaflet and Recharts. The GIS, planner and dashboard use containers and typed presenters. Redux slices hold UI choices, while RTK Query caches shared data and thunks handle field matches and individual route reads. Spring Boot 3.5, Spring Web, Bean Validation and Spring Data JPA provide a single local REST service. Dijkstra uses a priority queue and an adjacency list, independently of Spring and persistence access.
 
 ## Verification
 
@@ -102,7 +106,7 @@ Stop running packaged JARs before cleaning on Windows. Maven verify includes tes
 
 ## Scope and limits
 
-This is a local unauthenticated prototype. Keep it on loopback. Field geometry supports one simple ring, with no cadastral checks, gate snapping or area derivation. The road graph is read-only. History is unpaginated and estimates assume constant speeds. Repeated requests create additional records. No real road import, seasonal conditions, live traffic, fuel model or vehicle constraints are included. Offline mode still requires the local services and installed dependencies.
+This local prototype uses Spring Security sessions and in-memory accounts. Keep it on loopback. Field geometry supports one simple ring, with no cadastral checks, gate snapping or area derivation. The road graph is read-only. History is unpaginated and estimates assume constant speeds. Repeated requests create additional records. No real road import, seasonal conditions, live traffic, fuel model or vehicle constraints are included. Offline mode still requires the local services and installed dependencies.
 
 ## Documentation
 
